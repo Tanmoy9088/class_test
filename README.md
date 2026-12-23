@@ -4,16 +4,17 @@ A RESTful Product Management API built using **Node.js, Express.js, MongoDB, and
 
 ## 🚀 Tech Stack
 
-- **Node.js** – JavaScript runtime
-- **Express.js** – Backend framework
-- **MongoDB** – NoSQL database
-- **Mongoose** – MongoDB object modeling
-- **REST API** – API architecture
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JavaScript
+- REST API
 
 ## 📌 Base URL
 
 ```http
-http://localhost:5000
+http://localhost:3000
 ```
 
 ## ✨ Features
@@ -27,15 +28,17 @@ http://localhost:5000
 - Manage product discounts.
 - Support product tags.
 - Soft delete products.
-- Automatic created and updated timestamps.
+- Automatic timestamps using Mongoose.
+
+---
 
 ## 📦 Product Schema
 
 | Field | Type | Description |
 |---|---|---|
 | name | String | Product name |
-| description | String | Detailed description |
-| shortDescription | String | Short description |
+| description | String | Product description |
+| shortDescription | String | Short product description |
 | brand | String | Product brand |
 | category | String | Product category |
 | price | Number | Original price |
@@ -48,7 +51,7 @@ http://localhost:5000
 | variants.price | Number | Variant price |
 | tags | Array | Product tags |
 | status | String | Product status |
-| isDeleted | Boolean | Soft delete status |
+| isDeleted | Boolean | Soft deletion status |
 | createdAt | Date | Creation timestamp |
 | updatedAt | Date | Last update timestamp |
 
@@ -93,9 +96,8 @@ http://localhost:5000
 **Method:** `GET`
 
 **Endpoint:**
-
 ```http
-/v1/products
+GET /v1/products
 ```
 
 **Description:** Retrieve all products from the database.
@@ -127,15 +129,11 @@ http://localhost:5000
 **Method:** `POST`
 
 **Endpoint:**
-
 ```http
-/v1/create/products
+POST /v1/create/products
 ```
 
-**Description:** Create a new product in the database.
-
 **Headers:**
-
 ```http
 Content-Type: application/json
 ```
@@ -188,15 +186,13 @@ Content-Type: application/json
 **Method:** `GET`
 
 **Endpoint:**
-
 ```http
-/v1/products/:id
+GET /v1/products/:id
 ```
 
 **Example:**
-
 ```http
-/v1/products/65a123456789
+GET /v1/products/65a123456789
 ```
 
 **Description:** Retrieve a specific product using its MongoDB ID.
@@ -225,18 +221,16 @@ Content-Type: application/json
 **Method:** `PUT`
 
 **Endpoint:**
-
 ```http
-/v1/products/:id
+PUT /v1/products/:id
 ```
 
 **Example:**
-
 ```http
-/v1/products/65a123456789
+PUT /v1/products/65a123456789
 ```
 
-**Description:** Soft delete a product by updating its `isDeleted` field to `true`, instead of permanently removing it from the database.
+**Description:** Soft delete a product by setting `isDeleted` to `true`, rather than permanently removing it from MongoDB.
 
 **Request Body:** Not required, assuming the controller uses the product ID.
 
@@ -254,15 +248,13 @@ Content-Type: application/json
 **Method:** `GET`
 
 **Endpoint:**
-
 ```http
-/v1/search/products/:query
+GET /v1/search/products/:query
 ```
 
 **Example:**
-
 ```http
-/v1/search/products/Nike
+GET /v1/search/products/Nike
 ```
 
 **Description:** Search products using a keyword.
@@ -295,13 +287,12 @@ Content-Type: application/json
 
 **Method:** `GET`
 
-**Recommended Endpoint:**
-
+**Endpoint:**
 ```http
-/v1/filter/products
+GET /v1/filter/products
 ```
 
-**Description:** Filter products based on category, brand, and exact price.
+**Description:** Filter products by category, brand, and exact price.
 
 **Query Parameters:**
 
@@ -311,30 +302,26 @@ Content-Type: application/json
 | brand | String | Filter by brand | Nike |
 | price | Number | Exact product price | 9000 |
 
-**API Examples:**
+**Examples:**
 
 Filter by category:
-
 ```http
-/v1/filter/products?category=Footwear
+GET /v1/filter/products?category=Footwear
 ```
 
 Filter by brand:
-
 ```http
-/v1/filter/products?brand=Nike
+GET /v1/filter/products?brand=Nike
 ```
 
 Filter by exact price:
-
 ```http
-/v1/filter/products?price=9000
+GET /v1/filter/products?price=9000
 ```
 
 Combined filtering:
-
 ```http
-/v1/filter/products?category=Footwear&brand=Nike&price=9000
+GET /v1/filter/products?category=Footwear&brand=Nike&price=9000
 ```
 
 **Success Response: `200 OK`**
@@ -393,7 +380,7 @@ npm install
 Create a `.env` file in the root directory.
 
 ```env
-PORT=5000
+PORT=3000
 MONGO_URI=your_mongodb_connection_string
 ```
 
@@ -408,6 +395,8 @@ npm run dev
 ```bash
 npm start
 ```
+
+---
 
 ## 📁 Project Structure
 
@@ -432,12 +421,12 @@ product-management-api/
 
 ## 🧪 API Testing
 
-All API endpoints can be tested using **Postman**.
+All endpoints can be tested using **Postman**.
 
 1. Start the backend server.
 2. Open Postman.
 3. Select the required HTTP method.
-4. Enter the API endpoint.
+4. Enter the API endpoint using `http://localhost:3000`.
 5. Add the request body for POST requests.
 6. Click Send.
 7. Verify the response and HTTP status code.
@@ -452,7 +441,7 @@ All API endpoints can be tested using **Postman**.
 | 404 | Product not found |
 | 500 | Internal server error |
 
-Example error response:
+**Example Error Response:**
 
 ```json
 {
@@ -463,7 +452,7 @@ Example error response:
 
 ## 🔒 Environment & Security
 
-- Keep MongoDB credentials inside environment variables.
+- Store MongoDB credentials in environment variables.
 - Add `.env` to `.gitignore`.
 - Validate incoming request data.
 - Validate MongoDB ObjectIds before database operations.
